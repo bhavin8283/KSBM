@@ -1,0 +1,4 @@
+table_name,constraint_type,constraint_name,column_name,references_table,references_column
+daily_prices,FOREIGN KEY,daily_prices_gtin_fkey,gtin,master_catalog,gtin
+store_members,FOREIGN KEY,store_members_user_id_fkey,user_id,null,null
+store_terminals,UNIQUE,store_terminals_store_id_key,store_id,null,null

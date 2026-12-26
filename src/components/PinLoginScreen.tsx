@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowRight, Delete, LockKeyhole, ShieldCheck, Store, UserCheck } from 'lucide-react';
+import { Clock, Delete, LockKeyhole, ShieldCheck, Store, UserCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useStore } from '../context/StoreContext';
-import { STORE_INFO, type StaffProfile } from '../types';
+import { STORE_INFO } from '../types';
 
 const KEYPAD_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
 
 export function PinLoginScreen() {
-  const { staffProfiles, loginWithPin } = useAuth();
+  const { loginWithPin, rememberDevice, setRememberDevice } = useAuth();
   const { businessConfig } = useStore();
   const [pin, setPin] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -18,13 +18,13 @@ export function PinLoginScreen() {
         setError('Enter all 4 digits of your staff PIN.');
         return;
       }
-      const result = loginWithPin(candidatePin);
+      const result = loginWithPin(candidatePin, { rememberOnDevice: rememberDevice });
       if (!result.success) {
         setError(result.error ?? 'Incorrect PIN.');
         setPin('');
       }
     },
-    [loginWithPin]
+    [loginWithPin, rememberDevice]
   );
 
   const handleDigit = useCallback(
@@ -52,12 +52,6 @@ export function PinLoginScreen() {
     setPin('');
   }, []);
 
-  const handleQuickProfileSelect = (profile: StaffProfile) => {
-    setError(null);
-    setPin(profile.pin);
-    attemptLogin(profile.pin);
-  };
-
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key >= '0' && event.key <= '9') {
@@ -80,89 +74,40 @@ export function PinLoginScreen() {
   }, [attemptLogin, handleBackspace, handleClear, handleDigit, pin]);
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4 sm:p-6 lg:p-10">
-      <div className="w-full max-w-4xl bg-white border border-slate-200 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-5 bg-slate-900 text-slate-100 p-6 sm:p-8 flex flex-col justify-between gap-8">
-          <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0">
-                <Store className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <h1 className="text-lg font-bold tracking-tight text-white truncate">
-                  {STORE_INFO.shortName} — {businessConfig.storeName}
-                </h1>
-                <p className="text-xs text-slate-400 truncate">{businessConfig.address}</p>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h2 className="text-2xl font-bold tracking-tight text-white text-balance">
-                Staff Terminal Sign-In
-              </h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Enter your 4-digit PIN to unlock authorized store modules, counter queues, and
-                daily compliance tools.
-              </p>
-            </div>
+    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+      <div className="w-full max-w-sm bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-slate-900 text-slate-100 px-5 py-4 flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-orange-600 text-white flex items-center justify-center shrink-0">
+            <Store className="w-5 h-5" aria-hidden="true" />
           </div>
-
-          <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-400">
-              <span>Staff Directory</span>
-              <span>Tap to sign in</span>
-            </div>
-
-            <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
-              {staffProfiles.map((profile) => (
-                <button
-                  key={profile.id}
-                  type="button"
-                  onClick={() => handleQuickProfileSelect(profile)}
-                  className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border text-left transition-colors focus-visible:outline-2 focus-visible:outline-orange-500 ${
-                    profile.active
-                      ? 'bg-slate-800/80 hover:bg-slate-800 border-slate-700/80 hover:border-orange-500/60'
-                      : 'bg-slate-900/50 border-slate-800 opacity-55'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold text-white truncate">
-                      {profile.name}
-                    </div>
-                    <div className="text-xs text-slate-400 truncate">
-                      {profile.role} · {profile.active ? profile.shiftLabel : 'Inactive'}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-mono tabular-nums text-xs font-semibold text-orange-400">
-                      PIN {profile.pin}
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                  </div>
-                </button>
-              ))}
-            </div>
+          <div className="min-w-0">
+            <h1 className="text-base font-bold tracking-tight text-white truncate">
+              {STORE_INFO.shortName} — {businessConfig.storeName}
+            </h1>
+            <p className="text-[11px] text-slate-400 truncate">{businessConfig.address}</p>
           </div>
         </div>
 
-        <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
-          <div className="space-y-5">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+        <div className="p-5 space-y-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
                 <LockKeyhole className="w-4 h-4 text-orange-600" aria-hidden="true" />
-                <span>Enter 4-Digit Staff PIN</span>
+                <span>Enter 4-Digit PIN</span>
               </div>
-              <span className="text-xs text-slate-500 whitespace-nowrap">Keyboard Supported</span>
+              <span className="text-[11px] text-slate-500 whitespace-nowrap">
+                Keyboard Ready
+              </span>
             </div>
 
-            <div className="grid grid-cols-4 gap-3" aria-label="PIN entry display">
+            <div className="grid grid-cols-4 gap-2.5" aria-label="PIN entry display">
               {[0, 1, 2, 3].map((index) => {
                 const isFilled = index < pin.length;
                 const isActive = index === pin.length;
                 return (
                   <div
                     key={index}
-                    className={`h-14 rounded-lg border flex items-center justify-center font-mono text-xl font-bold transition-colors ${
+                    className={`h-13 rounded-lg border flex items-center justify-center font-mono text-xl font-bold transition-colors ${
                       error
                         ? 'border-red-300 bg-red-50 text-red-700'
                         : isActive
@@ -178,27 +123,20 @@ export function PinLoginScreen() {
               })}
             </div>
 
-            <div className="min-h-5">
-              {error ? (
-                <p role="alert" className="text-xs font-medium text-red-600">
-                  {error}
-                </p>
-              ) : (
-                <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
-                  <span>Module visibility and actions adapt to your assigned store permissions.</span>
-                </p>
-              )}
-            </div>
+            {error && (
+              <p role="alert" className="text-xs font-medium text-red-600 text-center">
+                {error}
+              </p>
+            )}
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-2.5">
             {KEYPAD_KEYS.map((digit) => (
               <button
                 key={digit}
                 type="button"
                 onClick={() => handleDigit(digit)}
-                className="h-14 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-lg font-mono font-semibold text-slate-900 tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-orange-500"
+                className="h-13 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-lg font-mono font-semibold text-slate-900 tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-orange-500"
               >
                 {digit}
               </button>
@@ -207,7 +145,7 @@ export function PinLoginScreen() {
             <button
               type="button"
               onClick={handleClear}
-              className="h-14 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 text-sm font-medium text-slate-600 transition-colors focus-visible:outline-2 focus-visible:outline-orange-500"
+              className="h-13 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 text-sm font-medium text-slate-600 transition-colors focus-visible:outline-2 focus-visible:outline-orange-500"
             >
               Clear
             </button>
@@ -215,7 +153,7 @@ export function PinLoginScreen() {
             <button
               type="button"
               onClick={() => handleDigit('0')}
-              className="h-14 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-lg font-mono font-semibold text-slate-900 tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-orange-500"
+              className="h-13 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-lg font-mono font-semibold text-slate-900 tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-orange-500"
             >
               0
             </button>
@@ -224,20 +162,50 @@ export function PinLoginScreen() {
               type="button"
               onClick={handleBackspace}
               aria-label="Backspace"
-              className="h-14 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors focus-visible:outline-2 focus-visible:outline-orange-500"
+              className="h-13 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 flex items-center justify-center text-slate-600 transition-colors focus-visible:outline-2 focus-visible:outline-orange-500"
             >
               <Delete className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
+          <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 cursor-pointer hover:bg-slate-100/80 transition-colors">
+            <input
+              type="checkbox"
+              checked={rememberDevice}
+              onChange={(e) => setRememberDevice(e.target.checked)}
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500 cursor-pointer"
+            />
+            <span className="leading-snug">
+              <span className="block text-xs font-semibold text-slate-900">
+                Keep me signed in on this device
+              </span>
+              <span className="block text-[11px] text-slate-500">
+                Stays unlocked until you tap Lock / Switch Staff. Leave unchecked on shared counters.
+              </span>
+            </span>
+          </label>
+
           <button
             type="button"
             onClick={() => attemptLogin(pin)}
-            className="w-full h-12 rounded-lg bg-orange-600 hover:bg-orange-700 active:bg-orange-800 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+            className="w-full h-11 rounded-lg bg-orange-600 hover:bg-orange-700 active:bg-orange-800 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 cursor-pointer"
           >
             <UserCheck className="w-4 h-4" aria-hidden="true" />
             <span>Unlock Dashboard</span>
           </button>
+
+          <div className="pt-3 border-t border-slate-100 space-y-1.5 text-center">
+            {businessConfig.operatingHours && (
+              <p className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+                <span>{businessConfig.operatingHours}</span>
+              </p>
+            )}
+            <p className="text-[11px] text-slate-500 flex items-center justify-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-orange-500 shrink-0" aria-hidden="true" />
+              <span>Authorized staff only · Forgot PIN? Ask Store Admin.</span>
+            </p>
+          </div>
         </div>
       </div>
     </div>

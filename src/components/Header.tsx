@@ -6,6 +6,8 @@ import {
   type ModuleId,
   type StaffProfile,
 } from '../types';
+import { CloudSyncBadge } from './CloudSyncBadge';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   activeModule: ModuleId;
@@ -25,7 +27,7 @@ export function Header({
   const currentMeta = NAV_MODULES.find((m) => m.id === activeModule) ?? NAV_MODULES[0];
 
   return (
-    <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0">
+    <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0 print:hidden">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -47,8 +49,11 @@ export function Header({
         </div>
       </div>
 
-      <div className="flex items-center gap-4 shrink-0">
-        <div className="hidden sm:flex items-center gap-2 text-xs text-slate-600 whitespace-nowrap">
+      <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <CloudSyncBadge compact />
+        <PWAInstallButton variant="header" />
+
+        <div className="hidden md:flex items-center gap-2 text-xs text-slate-600 whitespace-nowrap pl-1">
           <User className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
           <span className="font-semibold text-slate-900">{currentUser.name}</span>
           <span className="text-slate-300" aria-hidden="true">

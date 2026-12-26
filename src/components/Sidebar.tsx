@@ -8,6 +8,8 @@ import {
   Store,
   Tag,
   Thermometer,
+  Truck,
+  Wrench,
   X,
   type LucideIcon,
 } from 'lucide-react';
@@ -37,6 +39,8 @@ const MODULE_ICONS: Record<ModuleId, LucideIcon> = {
   'atm-cash': Banknote,
   'fb-posts': Megaphone,
   pricematch: Tag,
+  assets: Wrench,
+  'delivery-dockets': Truck,
   settings: Settings,
 };
 
@@ -72,7 +76,7 @@ export function Sidebar({
 
       <aside
         aria-label="Primary navigation"
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col justify-between border-r border-slate-800 transition-transform duration-200 ease-out lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col justify-between border-r border-slate-800 transition-transform duration-200 ease-out lg:static lg:translate-x-0 print:hidden ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

@@ -1,0 +1,97 @@
+{
+  "config": {
+    "enabled": true,
+    "startHour": 23,
+    "endHour": 4,
+    "timezone": "Australia/Brisbane",
+    "lastRunAt": "2026-12-26T02:26:56.742Z",
+    "lastRunSummary": "Processed 1: 1 ready for approval, 0 failed/retrying (manual)"
+  },
+  "items": [],
+  "auditTrail": [
+    {
+      "id": "aq_1798252016746_cvi8",
+      "action": "Night Queue Run Completed",
+      "details": "Processed 1: 1 ready for approval, 0 failed/retrying (manual)",
+      "actor": "Night Queue Worker",
+      "timestamp": "2026-12-26T02:26:56.746Z"
+    },
+    {
+      "id": "aq_1798252016684_z1e9",
+      "action": "Night Queue Post Ready",
+      "details": "\"Red Bull Energy Drink Tropical Edition 250ml\" -> pending_approval (provider=cloudflare, grounded=false, logo=true)",
+      "actor": "Night Queue Worker",
+      "timestamp": "2026-12-26T02:26:56.684Z"
+    },
+    {
+      "id": "aq_1798251959424_mokv",
+      "action": "Night Queue Run Started",
+      "details": "trigger=manual, batchSize=1",
+      "actor": "StoreSocial Admin",
+      "timestamp": "2026-12-26T02:25:59.424Z"
+    },
+    {
+      "id": "aq_1798251959343_nktk",
+      "action": "Night Queue Enqueued",
+      "details": "Queued \"Red Bull Tropical\" (Both, useLogo=true) for off-peak AI generation",
+      "actor": "Store Staff",
+      "timestamp": "2026-12-26T02:25:59.343Z"
+    },
+    {
+      "id": "aq_1798251894388_d585",
+      "action": "Night Queue Run Completed",
+      "details": "Processed 1: 0 ready for approval, 1 failed/retrying (manual)",
+      "actor": "Night Queue Worker",
+      "timestamp": "2026-12-26T02:24:54.388Z"
+    },
+    {
+      "id": "aq_1798251894353_jbwi",
+      "action": "Night Queue Post Error",
+      "details": "\"Red Bull Tropical\" retry 1/3: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. ",
+      "actor": "Night Queue Worker",
+      "timestamp": "2026-12-26T02:24:54.353Z"
+    },
+    {
+      "id": "aq_1798251861597_upa3",
+      "action": "Night Queue Run Started",
+      "details": "trigger=manual, batchSize=1",
+      "actor": "StoreSocial Admin",
+      "timestamp": "2026-12-26T02:24:21.597Z"
+    },
+    {
+      "id": "aq_1798251861538_b279",
+      "action": "Night Queue Enqueued",
+      "details": "Queued \"Red Bull Tropical\" (Both, useLogo=true) for off-peak AI generation",
+      "actor": "Store Staff",
+      "timestamp": "2026-12-26T02:24:21.538Z"
+    },
+    {
+      "id": "aq_1798251855690_d4hw",
+      "action": "Night Queue Run Completed",
+      "details": "Processed 1: 0 ready for approval, 1 failed/retrying (manual)",
+      "actor": "Night Queue Worker",
+      "timestamp": "2026-12-26T02:24:15.690Z"
+    },
+    {
+      "id": "aq_1798251855663_j523",
+      "action": "Night Queue Post Error",
+      "details": "\"Red Bull Tropical\" retry 1/3: vipspng: libpng read error",
+      "actor": "Night Queue Worker",
+      "timestamp": "2026-12-26T02:24:15.663Z"
+    },
+    {
+      "id": "aq_1798251855478_vgq4",
+      "action": "Night Queue Run Started",
+      "details": "trigger=manual, batchSize=1",
+      "actor": "StoreSocial Admin",
+      "timestamp": "2026-12-26T02:24:15.478Z"
+    },
+    {
+      "id": "aq_1798251855424_jcp8",
+      "action": "Night Queue Enqueued",
+      "details": "Queued \"Red Bull Tropical\" (Both, useLogo=true) for off-peak AI generation",
+      "actor": "Store Staff",
+      "timestamp": "2026-12-26T02:24:15.424Z"
+    }
+  ]
+}

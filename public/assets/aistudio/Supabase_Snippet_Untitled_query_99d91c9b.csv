@@ -1,0 +1,48 @@
+table_name,pos,column_name,data_type,is_nullable,column_default,is_pk
+app_settings,1,key,text,NO,null,true
+app_settings,2,value,text,NO,null,false
+app_settings,3,updated_at,timestamp with time zone,YES,now(),false
+daily_prices,1,gtin,text,NO,null,true
+daily_prices,2,trax_price,numeric,YES,null,false
+daily_prices,3,campbells_price,numeric,YES,null,false
+daily_prices,4,onedistribution_price,numeric,YES,null,false
+daily_prices,5,updated_at,timestamp with time zone,NO,"timezone('utc'::text, now())",false
+master_catalog,1,gtin,text,NO,null,true
+master_catalog,2,product_name,text,NO,null,false
+master_catalog,3,retail_barcode,text,YES,null,false
+master_catalog,4,trex_code,text,YES,null,false
+master_catalog,5,campbells_code,text,YES,null,false
+master_catalog,6,onedistribution_code,text,YES,null,false
+master_catalog,7,brand,text,YES,null,false
+master_catalog,8,product_type,text,YES,null,false
+master_catalog,9,master_pack_size,text,YES,null,false
+master_catalog,10,retail_code,text,YES,null,false
+master_catalog,11,trax_code,text,YES,null,false
+master_catalog,12,in_store,boolean,NO,true,false
+scrape_runs,1,id,uuid,NO,gen_random_uuid(),true
+scrape_runs,2,source,text,NO,null,false
+scrape_runs,3,schedule_date,date,YES,null,false
+scrape_runs,4,status,text,NO,'queued'::text,false
+scrape_runs,5,created_at,timestamp with time zone,NO,now(),false
+scrape_runs,6,started_at,timestamp with time zone,YES,null,false
+scrape_runs,7,finished_at,timestamp with time zone,YES,null,false
+scrape_runs,8,suppliers,jsonb,NO,'{}'::jsonb,false
+scrape_runs,9,message,text,NO,'Waiting for a worker'::text,false
+scrape_runs,10,workflow_url,text,YES,null,false
+scrape_runs,11,schedule_time,time without time zone,YES,null,false
+scrape_schedule,1,id,integer,NO,null,true
+scrape_schedule,2,enabled,boolean,NO,false,false
+scrape_schedule,3,local_time,time without time zone,NO,'04:00:00'::time without time zone,false
+scrape_schedule,4,timezone,text,NO,'Australia/Brisbane'::text,false
+scrape_schedule,5,updated_at,timestamp with time zone,NO,now(),false
+scrape_schedule,6,local_times,ARRAY,YES,null,false
+store_members,1,user_id,uuid,NO,null,true
+store_members,2,active,boolean,NO,true,false
+store_members,3,created_at,timestamp with time zone,NO,now(),false
+store_terminals,1,id,uuid,NO,gen_random_uuid(),true
+store_terminals,2,store_id,text,NO,null,false
+store_terminals,3,terminal_name,text,NO,'POS Counter 1'::text,false
+store_terminals,4,pin_hash,text,NO,null,false
+store_terminals,5,failed_attempts,integer,YES,0,false
+store_terminals,6,locked_until,timestamp with time zone,YES,null,false
+store_terminals,7,updated_at,timestamp with time zone,YES,now(),false

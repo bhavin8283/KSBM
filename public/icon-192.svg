@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="40" fill="#0f172a" />
+  <rect x="16" y="16" width="160" height="160" rx="30" fill="#1e293b" stroke="#f97316" stroke-width="4" />
+  <path d="M52 54h88l8 22H44l8-22z" fill="#f97316" />
+  <rect x="52" y="82" width="88" height="58" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2" />
+  <text x="96" y="122" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="-1">KS</text>
+  <rect x="66" y="146" width="60" height="6" rx="3" fill="#f97316" />
+</svg>

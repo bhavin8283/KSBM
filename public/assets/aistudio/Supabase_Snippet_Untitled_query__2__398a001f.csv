@@ -1,0 +1,10 @@
+table_name,rls_enabled,approx_rows,policyname,cmd,roles
+app_settings,true,-1,anon_modify_app_settings,ALL,"{anon,authenticated}"
+app_settings,true,-1,anon_select_app_settings,SELECT,"{anon,authenticated}"
+daily_prices,true,200,Enable insert/update access for all users,ALL,{public}
+daily_prices,true,200,Enable read access for all users,SELECT,{public}
+master_catalog,true,202,Enable read access for all users,SELECT,{public}
+scrape_runs,true,195,scrape_runs_read,SELECT,"{anon,authenticated}"
+scrape_schedule,true,-1,scrape_schedule_read,SELECT,"{anon,authenticated}"
+store_members,true,-1,store_member_self,SELECT,{authenticated}
+store_terminals,true,-1,null,null,null

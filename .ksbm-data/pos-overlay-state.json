@@ -1,0 +1,45 @@
+{
+  "stores": [],
+  "activeStoreId": "",
+  "forceLiveMode": true,
+  "syncedTables": [
+    "StockItems",
+    "StockItemsValue",
+    "Departments",
+    "Groups",
+    "Creditor",
+    "CreditorStockCodes",
+    "StockTransaction",
+    "Transactions",
+    "TransactionsLine",
+    "TransactionType",
+    "Clerk",
+    "POSTerminals",
+    "CashDeclaration"
+  ],
+  "departmentSettings": {},
+  "departmentVisibility": {},
+  "supplierConfigs": {},
+  "orderEngineSettings": {
+    "supplierDropdownMode": "configured_only",
+    "lookbackMode": "4w_weighted",
+    "outlierSmoothing": true,
+    "negativeStockMode": "treat_as_zero",
+    "shelfLifeCapEnabled": true,
+    "enableAiNotes": true
+  },
+  "expiryBatches": [],
+  "expirySettings": {
+    "criticalDays": 3,
+    "warningDays": 7,
+    "autoFlagOrder": true
+  },
+  "wastageRecords": [],
+  "draftOrders": [],
+  "productAliases": {},
+  "productPackSizes": {},
+  "productPhotos": {},
+  "starredProducts": [],
+  "starredProductsBySupplier": {},
+  "stockObservations": []
+}

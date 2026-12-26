@@ -1,0 +1,239 @@
+{
+  "stores": [
+    {
+      "id": "store_main_4812",
+      "code": "ST-4812",
+      "name": "Main KwikStop Flagship",
+      "address": "4812 Main Highway, Brisbane QLD 4000",
+      "city": "Brisbane",
+      "state": "QLD",
+      "postcode": "4000",
+      "phone": "+61 7 3812 4812",
+      "email": "store4812@kwikstop.com.au",
+      "managerName": "Sarah Jenkins",
+      "operatingHours": "6:00 AM - 11:00 PM (Daily)",
+      "storeType": "Flagship",
+      "posTerminalCount": 4,
+      "taxRate": 10,
+      "notes": "Primary flagship superstore with 4 POS lanes and high-volume deli/cafe.",
+      "themeColor": "blue",
+      "isActive": true,
+      "isDefault": true,
+      "receiptHeader": "KWIKSTOP FLAGSHIP SUPERSTORE\n4812 Main Highway, Brisbane QLD 4000\nPhone: (07) 3812 4812  ·  ABN: 74 812 903 481\nIdealPOS Register 01",
+      "receiptFooter": "*** THANK YOU FOR SHOPPING AT KWIKSTOP ***\nReturns & warranty exchanges within 14 days with receipt.\nVisit us at www.kwikstop.com.au",
+      "timeZone": "Australia/Brisbane",
+      "dateFormat": "DD/MM/YYYY",
+      "timeFormat": "12h",
+      "cloudflared": {
+        "tunnelHostname": "mssql.kwikstop.com.au",
+        "tunnelId": "d8f4812a-4812-4cf1-9872-cloudflared",
+        "localPort": 14333,
+        "protocol": "tcp",
+        "originTarget": "tcp://127.0.0.1:1433",
+        "status": "Active",
+        "lastPing": "2026-09-06T05:15:10.724Z",
+        "latencyMs": 18,
+        "autoReconnect": true
+      },
+      "sql": {
+        "server": "127.0.0.1",
+        "port": 14333,
+        "database": "IPSTransaction",
+        "user": "kwikorder",
+        "password": "Kwik$top4812",
+        "authType": "sql",
+        "encrypt": false,
+        "trustServerCertificate": true
+      },
+      "assignedUserIds": [
+        "all"
+      ],
+      "createdAt": "2026-09-06T05:15:10.724Z",
+      "cashVarianceThresholds": {
+        "enabled": true,
+        "showEmoji": true,
+        "perfect": {
+          "label": "Perfect / Spot-On",
+          "maxThreshold": 0.1,
+          "emoji": "🎯"
+        },
+        "good": {
+          "label": "Minor / Acceptable",
+          "maxThreshold": 0.9,
+          "emoji": "✅"
+        },
+        "moderate": {
+          "label": "Moderate Discrepancy",
+          "maxThreshold": 5,
+          "emoji": "⚠️"
+        },
+        "concerned": {
+          "label": "Concerning Variance",
+          "maxThreshold": 10,
+          "emoji": "🔍"
+        },
+        "redFlag": {
+          "label": "Red Flag / Critical Alert",
+          "emoji": "🚨"
+        }
+      }
+    },
+    {
+      "id": "store_northside_102",
+      "code": "ST-102",
+      "name": "Northside Convenience & Fuel",
+      "address": "102 North Road, Chermside QLD 4032",
+      "city": "Chermside",
+      "state": "QLD",
+      "postcode": "4032",
+      "phone": "+61 7 3350 1020",
+      "email": "northside@kwikstop.com.au",
+      "managerName": "David Miller",
+      "operatingHours": "24 Hours / 7 Days",
+      "storeType": "Fuel & Retail",
+      "posTerminalCount": 2,
+      "taxRate": 10,
+      "notes": "24-hour convenience with forecourt fuel pumps and high snack turnover.",
+      "themeColor": "emerald",
+      "isActive": true,
+      "isDefault": false,
+      "receiptHeader": "KWIKSTOP NORTHSIDE & FUEL\n102 North Road, Chermside QLD 4032\nPhone: (07) 3350 1020  ·  ABN: 74 812 903 481\nForecourt & POS Lane 02",
+      "receiptFooter": "*** 24/7 CONVENIENCE & FUEL ***\nFuel discounts valid on app loyalty scan.\nThank you for choosing KwikStop!",
+      "timeZone": "Australia/Brisbane",
+      "dateFormat": "DD/MM/YYYY",
+      "timeFormat": "12h",
+      "cloudflared": {
+        "tunnelHostname": "mssql-north.kwikstop.com.au",
+        "tunnelId": "a1b2c3d4-1020-4ee2-8811-northtunnel",
+        "localPort": 14334,
+        "protocol": "tcp",
+        "originTarget": "tcp://127.0.0.1:1433",
+        "status": "Active",
+        "lastPing": "2026-09-06T05:15:10.724Z",
+        "latencyMs": 24,
+        "autoReconnect": true
+      },
+      "sql": {
+        "server": "127.0.0.1",
+        "port": 14334,
+        "database": "IPSTransaction",
+        "user": "kwikorder",
+        "password": "Kwik$top4812",
+        "authType": "sql",
+        "encrypt": false,
+        "trustServerCertificate": true
+      },
+      "assignedUserIds": [
+        "all"
+      ],
+      "createdAt": "2026-09-06T05:15:10.724Z",
+      "cashVarianceThresholds": {
+        "enabled": true,
+        "showEmoji": true,
+        "perfect": {
+          "label": "Perfect / Spot-On",
+          "maxThreshold": 0.1,
+          "emoji": "🎯"
+        },
+        "good": {
+          "label": "Minor / Acceptable",
+          "maxThreshold": 0.9,
+          "emoji": "✅"
+        },
+        "moderate": {
+          "label": "Moderate Discrepancy",
+          "maxThreshold": 5,
+          "emoji": "⚠️"
+        },
+        "concerned": {
+          "label": "Concerning Variance",
+          "maxThreshold": 10,
+          "emoji": "🔍"
+        },
+        "redFlag": {
+          "label": "Red Flag / Critical Alert",
+          "emoji": "🚨"
+        }
+      }
+    },
+    {
+      "id": "store_downtown_304",
+      "code": "ST-304",
+      "name": "Downtown Express Metro",
+      "address": "304 Queen Street Mall, Brisbane QLD 4000",
+      "city": "Brisbane",
+      "state": "QLD",
+      "postcode": "4000",
+      "phone": "+61 7 3221 3040",
+      "email": "downtown@kwikstop.com.au",
+      "managerName": "Alex Wong",
+      "operatingHours": "7:00 AM - 8:00 PM (Mon-Sat)",
+      "storeType": "Express",
+      "posTerminalCount": 3,
+      "taxRate": 10,
+      "notes": "CBD commuter store with peak coffee & grab-and-go lunchtime volume.",
+      "themeColor": "purple",
+      "isActive": true,
+      "isDefault": false,
+      "receiptHeader": "KWIKSTOP DOWNTOWN METRO\n304 Queen Street Mall, Brisbane QLD 4000\nPhone: (07) 3221 3040  ·  ABN: 74 812 903 481\nExpress Lane 03",
+      "receiptFooter": "*** GRAB & GO FRESH METRO ***\nHave a great workday!\nKwikStop Express Queen St",
+      "timeZone": "Australia/Brisbane",
+      "dateFormat": "DD/MM/YYYY",
+      "timeFormat": "12h",
+      "cloudflared": {
+        "tunnelHostname": "mssql-cbd.kwikstop.com.au",
+        "tunnelId": "f9e8d7c6-3040-4aa1-7722-cbdtunnel",
+        "localPort": 14335,
+        "protocol": "tcp",
+        "originTarget": "tcp://127.0.0.1:1433",
+        "status": "Active",
+        "lastPing": "2026-09-06T05:15:10.724Z",
+        "latencyMs": 14,
+        "autoReconnect": true
+      },
+      "sql": {
+        "server": "127.0.0.1",
+        "port": 14335,
+        "database": "IPSTransaction",
+        "user": "kwikorder",
+        "password": "Kwik$top4812",
+        "authType": "sql",
+        "encrypt": false,
+        "trustServerCertificate": true
+      },
+      "assignedUserIds": [
+        "all"
+      ],
+      "createdAt": "2026-09-06T05:15:10.724Z",
+      "cashVarianceThresholds": {
+        "enabled": true,
+        "showEmoji": true,
+        "perfect": {
+          "label": "Perfect / Spot-On",
+          "maxThreshold": 0.1,
+          "emoji": "🎯"
+        },
+        "good": {
+          "label": "Minor / Acceptable",
+          "maxThreshold": 0.9,
+          "emoji": "✅"
+        },
+        "moderate": {
+          "label": "Moderate Discrepancy",
+          "maxThreshold": 5,
+          "emoji": "⚠️"
+        },
+        "concerned": {
+          "label": "Concerning Variance",
+          "maxThreshold": 10,
+          "emoji": "🔍"
+        },
+        "redFlag": {
+          "label": "Red Flag / Critical Alert",
+          "emoji": "🚨"
+        }
+      }
+    }
+  ],
+  "exportDate": "2026-11-28T04:20:19.324Z"
+}
